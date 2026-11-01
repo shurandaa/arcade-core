@@ -1,0 +1,53 @@
+{
+  "name": "@shurandaa/arcade-core",
+  "version": "1.0.0",
+  "description": "Framework-free game logic for 2048: move, merge, spawn and game-over checks.",
+  "keywords": [
+    "2048",
+    "game",
+    "puzzle",
+    "game-logic"
+  ],
+  "author": "Shuran Zhao",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shurandaa/arcade-core.git"
+  },
+  "homepage": "https://github.com/shurandaa/arcade-core#readme",
+  "bugs": {
+    "url": "https://github.com/shurandaa/arcade-core/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}
