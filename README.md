@@ -76,8 +76,24 @@ Returns `true` when at least one direction can change the board. When it returns
 | `emptyCells(board)` | Returns `{ row, col }` positions of empty cells in reading order. |
 | `maxTile(board)` | Returns the largest tile value. Use it to check for a win, for example with `maxTile(board) >= 2048`. |
 | `boardsEqual(a, b)` | Compares two boards cell by cell. |
+| `createSeededRng(seed, state?)` | Creates a deterministic `rng` for `spawn`. Its `.state` can be saved and passed back to resume the sequence. *(since 1.1.0)* |
+| `hashSeed(seed)` | Converts a string or number into a 32-bit seed. *(since 1.1.0)* |
 
-TypeScript types (`Board`, `Direction`, `Rng`, `Position`, `TileMove`, `SlideResult`, `SpawnResult`) are included.
+TypeScript types (`Board`, `Direction`, `Rng`, `SeededRng`, `Position`, `TileMove`, `SlideResult`, `SpawnResult`) are included.
+
+### Reproducible games
+
+```js
+import { createBoard, createSeededRng, move, spawn } from '@shurandaa/arcade-core';
+
+const rng = createSeededRng('daily-challenge');
+let board = spawn(spawn(createBoard(), rng), rng);
+board = spawn(move(board, 'left'), rng);
+// The same seed and the same moves produce the same board every time.
+
+localStorage.setItem('rng', String(rng.state));
+const resumed = createSeededRng('daily-challenge', Number(localStorage.getItem('rng')));
+```
 
 ### Example game loop with scoring
 
