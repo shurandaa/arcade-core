@@ -1,9 +1,10 @@
 {
   "name": "@shurandaa/arcade-core",
-  "version": "1.1.0",
-  "description": "Framework-free game logic for 2048: move, merge, spawn and game-over checks.",
+  "version": "1.2.0",
+  "description": "Framework-free game logic for 2048 and Battleship: moves, random boards, shots, and game-over checks.",
   "keywords": [
     "2048",
+    "battleship",
     "game",
     "puzzle",
     "game-logic"

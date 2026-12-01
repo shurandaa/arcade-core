@@ -2,6 +2,20 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-11-30
+
+### Added
+
+- Battleship logic. The four main functions are:
+  - `isValidShot(board, x, y)` returns `true` when a cell is on the board and has not been fired at.
+  - `updateBoard(board, x, y)` returns a new board that records the shot as a hit or a miss.
+  - `createRandomBoard(random?)` places the five-ship fleet at random, with no overlaps and no ship off the board.
+  - `isGameComplete(board)` returns `true` once every ship is sunk.
+- `fireShot` works like `updateBoard`, but also returns the shot and the ship it sank.
+- `hideUnsunkShips` returns the opponent's view of a board: every shot, but only the sunk ships.
+- Helpers: `createEmptyBoard`, `placeShip`, `canPlaceShip`, `shipCells`, `shipAt`, `shotAt`, `isShipSunk`, `sunkShips`, `isInBounds`, `FLEET`, and `BATTLESHIP_SIZE`.
+- Types: `BattleshipBoard`, `Ship`, `ShipSpec`, `ShipType`, `Shot`, `ShotResult`, `Coordinate`, `Orientation`, and `FireResult`.
+
 ## [1.1.0] - 2026-11-01
 
 ### Added
