@@ -2,6 +2,20 @@
 
 All notable changes to this package are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-07
+
+### Added
+
+- The Mind rules, as pure functions:
+  - `dealLevel(level, playerCount, random?)` deals `level` different cards from 1 to 100 to each player, each hand sorted.
+  - `playCard(state, playerId)` plays that player's lowest card. Lower cards still in any hand are discarded and the team loses one life. Returns `null` when the player has no cards.
+  - `isLevelComplete(state)` and `isGameOver(state)`, plus `gameResult(state)` (`'won'`, `'lost'` or `null`).
+  - `createGame`, `startLevel` and `removePlayer` helpers, and the `MIN_PLAYERS`, `MAX_PLAYERS`, `DEFAULT_LEVELS`, `LOWEST_CARD` and `HIGHEST_CARD` constants.
+- The WebSocket protocol for The Mind as TypeScript types: `ClientMessage` and `ServerMessage` are unions told apart by their `type` field, with `RoomView`, `PlayerView`, `GameView`, `RoomStatus`, `GameResult` and `ErrorCode`.
+- `parseClientMessage(raw)` checks a raw socket message and returns a `ClientMessage`, or `null` if it doesn't match the protocol.
+
+Nothing existing changed, so 1.2.x users can upgrade without code changes.
+
 ## [1.2.0] - 2026-11-30
 
 ### Added

@@ -147,6 +147,44 @@ const forOpponent = hideUnsunkShips(board); // send this to the other player: sh
 | `shipCells(ship)`, `shipAt`, `shotAt`, `isShipSunk`, `sunkShips`, `isInBounds` | Small lookups for rendering and rules. |
 | `FLEET`, `BATTLESHIP_SIZE` | The five ships and the board size. |
 
+## The Mind *(since 1.3.0)*
+
+A cooperative card game for 2 to 4 players. On level N everyone gets N secret cards from 1 to 100, and the team plays every card onto one pile in rising order, without turns or talking.
+
+```js
+import { createGame, playCard, isLevelComplete, gameResult, startLevel } from '@shurandaa/arcade-core';
+
+let state = createGame(['ana', 'ben', 'cy']);  // level 1, one card each, 3 lives
+const result = playCard(state, 'ben');          // ben plays his lowest card
+if (result) {
+  state = result.state;
+  result.play.discarded;                        // lower cards that were still held; non-empty means a life was lost
+}
+if (gameResult(state) === null && isLevelComplete(state)) state = startLevel(state, state.level + 1);
+```
+
+| Export | Description |
+| --- | --- |
+| `dealLevel(level, playerCount, random = Math.random)` | Returns one sorted hand of `level` cards per player. No card is dealt twice. |
+| `playCard(state, playerId)` | Returns `{ state, play }`, or `null` if the player has no cards. Costs one life per play, however many cards were discarded. |
+| `isLevelComplete(state)` | `true` when every hand is empty. |
+| `isGameOver(state)` / `gameResult(state)` | Over when the lives run out (`'lost'`) or the last level is cleared (`'won'`). |
+| `createGame(playerIds, random?, totalLevels = 4)`, `startLevel`, `removePlayer` | Start a game, deal the next level, and take out a player who left. |
+
+### WebSocket protocol
+
+Every message is `{ type, payload }`. The API and the SvelteKit app both import these types, so if one side changes a message the other stops compiling.
+
+| Direction | `type` | `payload` |
+| --- | --- | --- |
+| client → server | `join` | `{ roomId, ticket }`, which must be the first message |
+| client → server | `start` | `{}` |
+| client → server | `play` | `{ card }`, the lowest card the player sees in their hand |
+| server → client | `room` | `RoomView`: the whole room as this player may see it (their own hand, everyone else's card count) |
+| server → client | `error` | `{ code, message }` |
+
+`parseClientMessage(raw)` turns a raw string into a `ClientMessage` or `null`, because TypeScript types don't exist at runtime.
+
 ## Development
 
 ```sh

@@ -31,3 +31,31 @@ export {
 	type Shot,
 	type ShotResult
 } from './battleship.js';
+export {
+	DEFAULT_LEVELS,
+	HIGHEST_CARD,
+	LOWEST_CARD,
+	MAX_PLAYERS,
+	MIN_PLAYERS,
+	createGame,
+	dealLevel,
+	gameResult,
+	isGameOver,
+	isLevelComplete,
+	playCard,
+	removePlayer,
+	startLevel,
+	type MindState,
+	type Play
+} from './mind/rules.js';
+export {
+	parseClientMessage,
+	type ClientMessage,
+	type ErrorCode,
+	type GameResult,
+	type GameView,
+	type PlayerView,
+	type RoomStatus,
+	type RoomView,
+	type ServerMessage
+} from './mind/protocol.js';
